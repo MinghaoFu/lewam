@@ -15,6 +15,8 @@
   <a href="https://huggingface.co/collections/LeWAM/lewam-simulation-checkpoint"><img src="https://img.shields.io/badge/Models-LeWAM-FFD21E?logo=huggingface&amp;logoColor=FFD21E" alt="Models: LeWAM"></a>
 </p>
 
+LeWAM is a JEPA that jointly learns the world model and the policy for model-based control.
+
 <p align="center">
   <img src="assets/lewam_teaser.gif" alt="LeWAM animated teaser" width="100%">
 </p>
