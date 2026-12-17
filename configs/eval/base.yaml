@@ -39,7 +39,7 @@ eval:
   grad_steps: 5
   grad_lr: 0.05
   grad_clip: 10.0
-  grad_tr: 0.0              # trust region penalty weight
+  grad_tr: 0.01             # trust region penalty weight (lambda_prox, paper App. A.1)
   grad_action_clip: 3.0     # value to clip actions to 
   grad_all_k: true          # whether to optimize all candidates before taking the best
   # steerMPC
