@@ -5,7 +5,7 @@ your own. Datasets are set up as in [DATA.md](DATA.md).
 
 ## Checkpoints
 
-| task | Hugging Face model |
+| Task | Goal reaching (`gr`) |
 |---|---|
 | Push-T | [LeWAM/lewam-pusht](https://huggingface.co/LeWAM/lewam-pusht) |
 | OGBench Cube | [LeWAM/lewam-cube](https://huggingface.co/LeWAM/lewam-cube) |
@@ -18,8 +18,13 @@ your own. Datasets are set up as in [DATA.md](DATA.md).
 | DexMimicGen Transport | [LeWAM/lewam-transport](https://huggingface.co/LeWAM/lewam-transport) |
 | RoboMimic Tool Hang | [LeWAM/lewam-toolhang](https://huggingface.co/LeWAM/lewam-toolhang) |
 
-All are goal-reaching (`gr`) checkpoints. Each holds `lewam_best.pt` and `lewam_config.json`:
-<!-- TODO: task-completion (tc) checkpoints for drawer, transport and tool hang -->
+| Task | Task completion (`tc`) |
+|---|---|
+| DexMimicGen Drawer Cleanup | [LeWAM/lewam-drawer-tc](https://huggingface.co/LeWAM/lewam-drawer-tc) |
+| DexMimicGen Transport | [LeWAM/lewam-transport-tc](https://huggingface.co/LeWAM/lewam-transport-tc) |
+| RoboMimic Tool Hang | [LeWAM/lewam-toolhang-tc](https://huggingface.co/LeWAM/lewam-toolhang-tc) |
+
+Each checkpoint includes `lewam_best.pt` and `lewam_config.json`. The example below downloads Push-T.
 
 ```bash
 hf download LeWAM/lewam-pusht --local-dir $STABLEWM_HOME/checkpoints/lewam-pusht
@@ -63,7 +68,6 @@ python scripts/eval_lewam.py --config-name <task> policy=<run_name> [key=value .
 
 `<task>` is one of `pusht`, `cube`, `scene`, `puzzle`, `pointmaze`, `reacher`, `tworoom`, `drawer`,
 `transport`, `toolhang`. Every option is declared in `configs/eval/base.yaml`.
-<!-- TODO: when we add more configs, be sure to update this -->
 
 Gradient planning is the default: `eval.mode=lewam_plan eval.plan_mode=grad`, with five Adam updates
 per replan. Set `eval.mode=lewam_policy` for direct policy execution. `eval.exec_actions=5` controls
@@ -71,7 +75,6 @@ the number of environment actions executed before replanning.
 
 Results and videos are written to `$STABLEWM_HOME/eval/<mode>/<run_name>/`. The paper reports 50 episodes for
 each of the seeds 42, 0 and 1 (`seed=...`).
-<!-- TODO: we might report more in the arxiv version or after rebuttal, so this might change-->
 
 **Policy and planners:**
 
@@ -113,7 +116,6 @@ python scripts/eval_lewam.py --config-name pusht policy=lewam-pusht seed=42 \
 ## Results of the released checkpoints
 
 Goal-reaching success (%), mean ± std over seeds 42, 0 and 1:
-<!-- TODO: PointMaze, TwoRoom, Reacher, Transport, Tool Hang -->
 
 | task | reactive | best-of-32 | gradient planner |
 |---|---|---|---|
